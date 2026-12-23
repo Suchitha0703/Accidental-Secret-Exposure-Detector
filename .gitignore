@@ -1,0 +1,23 @@
+# Virtual environment (can be recreated from requirements.txt)
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Our local database and temporary uploads
+*.db
+uploads/*
+!uploads/.gitkeep
+
+# Generated reports
+reports/*
+!reports/.gitkeep
+
+# Editor and OS clutter
+.vscode/
+.DS_Store
+demo_project/
+
+demo_risk/
+try_*.py

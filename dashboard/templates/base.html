@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Accidental Secret Exposure Detector{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+  <h1>Accidental Secret Exposure Detector</h1>
+  <nav>
+    <a href="{{ url_for('index') }}">New scan</a>
+    <a href="{{ url_for('history') }}">Scan history</a>
+  </nav>
+  <p>Upload source or configuration files to check them for accidentally exposed secrets.
+     Files are scanned on this computer and deleted straight after the scan.
+     Detected values are always masked.</p>
+</header>
+
+<main>
+  {% if errors %}
+  <ul class="errors">
+    {% for message in errors %}
+    <li>{{ message }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Scan {{ scan_id }} - Accidental Secret Exposure Detector{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <h2>Scan #{{ scan_id }}</h2>
+    <p class="meta">Scanned {{ result.scanned_at.replace("T", " ") }} - {{ result.target }}</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('download_json', scan_id=scan_id) }}">Download JSON report</a>
+      <a class="btn" href="{{ url_for('download_csv', scan_id=scan_id) }}">Download CSV report</a>
+      <form method="post" action="{{ url_for('remove_scan', scan_id=scan_id) }}"
+            data-confirm="Delete this scan from the history?">
+        <button type="submit" class="danger-btn">Delete scan</button>
+      </form>
+    </div>
+  </section>
+
+  {% include "_result.html" %}
+{% endblock %}

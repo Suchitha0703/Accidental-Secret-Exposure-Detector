@@ -1,0 +1,15 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+  <section class="panel">
+    <form class="upload-form" method="post" action="{{ url_for('index') }}" enctype="multipart/form-data">
+      <input type="file" id="file-input" name="files" multiple required aria-label="Files to scan">
+      <button type="submit" class="primary-btn">Scan files</button>
+      <span id="file-names"></span>
+    </form>
+  </section>
+
+  {% if result %}
+    {% include "_result.html" %}
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,46 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Scan history - Accidental Secret Exposure Detector{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <h2>Scan history</h2>
+
+    {% if scans %}
+    <div class="table-wrap">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Target</th>
+            <th>Files</th>
+            <th>Critical</th>
+            <th>High</th>
+            <th>Medium</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in scans %}
+          <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.scanned_at.replace("T", " ") }}</td>
+            <td>{{ s.target }}</td>
+            <td>{{ s.files_scanned }}</td>
+            <td>{{ s.critical_count }}</td>
+            <td>{{ s.high_count }}</td>
+            <td>{{ s.medium_count }}</td>
+            <td>{{ s.total_count }}</td>
+            <td><a href="{{ url_for('view_scan', scan_id=s.id) }}">View</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="empty">No scans saved yet. Upload some files to create the first one.</p>
+    {% endif %}
+  </section>
+{% endblock %}

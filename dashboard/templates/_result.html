@@ -1,0 +1,94 @@
+﻿<section class="results">
+  <h2>Scan result</h2>
+
+  <div class="cards">
+    <div class="card card-critical">
+      <div class="number">{{ result.summary.Critical }}</div>
+      <div class="label">Critical</div>
+    </div>
+    <div class="card card-high">
+      <div class="number">{{ result.summary.High }}</div>
+      <div class="label">High</div>
+    </div>
+    <div class="card card-medium">
+      <div class="number">{{ result.summary.Medium }}</div>
+      <div class="label">Medium</div>
+    </div>
+    <div class="card card-total">
+      <div class="number">{{ result.summary.total }}</div>
+      <div class="label">Total findings</div>
+    </div>
+  </div>
+
+  <p class="meta">
+    Scanned {{ result.files_scanned }} file(s), skipped {{ result.files_skipped }},
+    filtered out {{ result.filtered_out }} likely false positive(s)
+    in {{ result.duration_seconds }} seconds.
+  </p>
+
+  {% if result.findings %}
+  <div class="panel">
+    <div class="filter-bar">
+      <label for="search-box">Search</label>
+      <input type="search" id="search-box" placeholder="File, type, severity or text...">
+      <div class="filter-buttons" role="group" aria-label="Filter by severity">
+        <button type="button" class="filter-btn active" data-severity="all">All</button>
+        <button type="button" class="filter-btn" data-severity="critical">Critical</button>
+        <button type="button" class="filter-btn" data-severity="high">High</button>
+        <button type="button" class="filter-btn" data-severity="medium">Medium</button>
+      </div>
+    </div>
+    <p id="visible-count" aria-live="polite"></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>File</th>
+            <th>Line</th>
+            <th>Type</th>
+            <th>Masked value</th>
+            <th>Confidence</th>
+            <th>Why it matters</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in result.findings %}
+          <tr class="finding sev-{{ f.severity | lower }}" data-severity="{{ f.severity | lower }}">
+            <td><span class="badge badge-{{ f.severity | lower }}">{{ f.severity }}</span></td>
+            <td class="file">{{ f.file }}</td>
+            <td>{{ f.line }}</td>
+            <td>{{ f.rule }}</td>
+            <td class="masked">{{ f.masked_value }}</td>
+            <td>{{ f.confidence }}</td>
+            <td>{{ f.explanation }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p id="no-match" hidden>No findings match your filters.</p>
+    </div>
+  </div>
+  {% else %}
+  <div class="panel">
+    <p>No potential secrets were found.</p>
+  </div>
+  {% endif %}
+
+  <p class="note">
+    This tool uses pattern and randomness checks. A clean result does not prove that
+    your code is free of secrets, and some findings may be false alarms.
+  </p>
+
+  {% if result.skipped %}
+  <details class="skipped panel">
+    <summary>Skipped items ({{ result.skipped | length }})</summary>
+    <ul>
+      {% for item in result.skipped %}
+      <li>{{ item.path }} - {{ item.reason }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</section>

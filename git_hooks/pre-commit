@@ -1,0 +1,19 @@
+#!/bin/sh
+# Git pre-commit hook: scans staged changes for accidentally exposed secrets.
+# Install:  git config core.hooksPath git_hooks
+# Skip once (use with care):  git commit --no-verify
+
+HOOK_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_ROOT="$(dirname "$HOOK_DIR")"
+
+if [ -x "$PROJECT_ROOT/venv/Scripts/python.exe" ]; then
+    PYTHON="$PROJECT_ROOT/venv/Scripts/python.exe"
+elif [ -x "$PROJECT_ROOT/venv/bin/python" ]; then
+    PYTHON="$PROJECT_ROOT/venv/bin/python"
+elif command -v python3 >/dev/null 2>&1; then
+    PYTHON=python3
+else
+    PYTHON=python
+fi
+
+exec "$PYTHON" "$HOOK_DIR/scan_staged.py"
