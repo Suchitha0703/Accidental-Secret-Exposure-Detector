@@ -1,0 +1,10 @@
+﻿body { font-family: system-ui, sans-serif; max-width: 960px; margin: auto; padding: 16px; }
+select, input, button { font: inherit; padding: 8px; }
+#cards { display: flex; flex-wrap: wrap; gap: 12px; }
+#cards button { min-width: 120px; border: 1px solid #ccc; border-radius: 8px; background: white; cursor: pointer; }
+#cards button.active { border: 3px solid #2563eb; }
+.bar { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.bar span { width: 220px; }
+.bar i { height: 12px; background: #2563eb; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }

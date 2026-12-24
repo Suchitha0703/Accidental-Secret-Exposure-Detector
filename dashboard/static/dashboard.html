@@ -1,0 +1,24 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Scan Dashboard</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+  <h1>Secret Scan Dashboard</h1>
+  <p><a href="/">New scan</a> | <a href="/history">History</a></p>
+  <select id="scan" aria-label="Choose a scan"></select>
+  <input id="search" placeholder="Search file or rule">
+  <p id="info"></p>
+  <div id="cards"></div>
+  <h2>Findings by rule</h2>
+  <div id="rules"></div>
+  <table>
+    <thead><tr><th>Severity</th><th>File</th><th>Line</th><th>Rule</th><th>Masked value</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>
