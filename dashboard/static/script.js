@@ -92,3 +92,19 @@ function setupConfirmForms() {
     });
   });
 }
+
+;{ // THEME SWITCH
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "theme-toggle";
+  const setTheme = theme => {
+    document.documentElement.dataset.theme = theme;
+    toggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    try { localStorage.setItem("theme", theme); } catch (error) {}
+  };
+  let saved = "dark";
+  try { saved = localStorage.getItem("theme") || "dark"; } catch (error) {}
+  setTheme(saved);
+  toggle.onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  document.body.append(toggle);
+}

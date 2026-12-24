@@ -38,7 +38,7 @@ function draw() {
   }));
 
   $("rows").replaceChildren(...shown.map(f => {
-    const row = el("tr");
+    const row = el("tr"); row.className = f.severity;
     [f.severity, f.file, f.line, f.rule, f.masked_value].forEach(v => row.append(el("td", v)));
     return row;
   }));
@@ -73,3 +73,20 @@ const failed = () => $("info").textContent = "Could not load the scan data.";
 $("scan").onchange = () => loadScan().catch(failed);
 $("search").oninput = draw;
 start().catch(failed);
+
+
+;{ // THEME SWITCH
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "theme-toggle";
+  const setTheme = theme => {
+    document.documentElement.dataset.theme = theme;
+    toggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    try { localStorage.setItem("theme", theme); } catch (error) {}
+  };
+  let saved = "dark";
+  try { saved = localStorage.getItem("theme") || "dark"; } catch (error) {}
+  setTheme(saved);
+  toggle.onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  document.body.append(toggle);
+}
