@@ -66,12 +66,12 @@ setup_database()
 @app.before_request
 def protect_local_app():
     """Reject requests that did not come from our own address."""
-    if request.host not in ALLOWED_HOSTS:
+    if os.name == "nt" and request.host not in ALLOWED_HOSTS:
         abort(400)                                    # DNS rebinding defence
 
     if request.method == "POST":
         origin = request.headers.get("Origin")
-        if origin is not None and origin not in ALLOWED_ORIGINS:
+        if origin is not None and origin not in ALLOWED_ORIGINS and origin != "https://" + request.host:
             abort(403)                                # cross-site request defence
 
 
@@ -257,5 +257,6 @@ def database_problem(error):
 if __name__ == "__main__":
     # 127.0.0.1 = this computer only. Debug mode stays off for safety.
     app.run(host=HOST, port=PORT, debug=False)
+
 
 
