@@ -39,6 +39,14 @@ app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
 app.config["DB_PATH"] = DEFAULT_DB_PATH
 
 
+if os.environ.get("VERCEL"):
+    public_host = "accidental-secret-exposure-detector-nine.vercel.app"
+    ALLOWED_HOSTS.add(public_host)
+    ALLOWED_ORIGINS.add("https://" + public_host)
+    UPLOAD_FOLDER = "/tmp"
+    app.config["DB_PATH"] = "/tmp/scan_history.db"
+
+
 def current_db_path():
     return app.config["DB_PATH"]
 
@@ -249,3 +257,4 @@ def database_problem(error):
 if __name__ == "__main__":
     # 127.0.0.1 = this computer only. Debug mode stays off for safety.
     app.run(host=HOST, port=PORT, debug=False)
+

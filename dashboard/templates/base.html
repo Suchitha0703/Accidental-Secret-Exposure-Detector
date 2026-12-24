@@ -20,6 +20,7 @@
 </header>
 
 <main>
+  <p><strong>Public demo: upload test files only, never real secrets. History is visible to everyone.</strong></p>
   {% if errors %}
   <ul class="errors">
     {% for message in errors %}
@@ -34,3 +35,4 @@
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
+
